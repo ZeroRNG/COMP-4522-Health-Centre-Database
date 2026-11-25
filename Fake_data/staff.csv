@@ -1,0 +1,101 @@
+﻿first_name,last_name,middle_name,date_of_birth,gender,qualifications,other_details,staff_role
+Sam,Kaur,Anne,1987-12-04,Female,MD - Pediatrics,,Doctor
+Maya,Hall,James,1965-04-10,Female,MD - Dermatology,,Doctor
+Ethan,Smith,Marie,1988-09-11,Unknown,MD - Pediatrics,,Doctor
+Avery,Patel,Kai,1971-10-12,Unknown,MD - Pediatrics,,Doctor
+Elijah,Patel,Marie,1974-01-03,Female,MD - Emergency Medicine,,Doctor
+Taylor,Davis,James,1987-12-02,Male,MD - Internal Medicine,,Doctor
+Amina,Thompson,Kai,1978-08-06,Male,MD - Family Medicine,,Doctor
+Isla,Scott,,1998-10-05,Female,MD - Emergency Medicine,,Doctor
+Maya,Young,Marie,1980-01-05,Male,MD - Internal Medicine,,Doctor
+Maya,Smith,Anne,1965-01-06,Female,MD - Internal Medicine,,Doctor
+Noah,White,James,1975-11-09,Female,MD - Family Medicine,,Doctor
+Maya,Young,Anne,1984-03-06,Unknown,MD - Dermatology,,Doctor
+Jacob,Nguyen,Kai,1998-07-09,Unknown,MD - Emergency Medicine,,Doctor
+Morgan,Singh,James,1982-10-06,Unknown,MD - Dermatology,,Doctor
+Nina,Moore,Marie,1988-01-19,Male,MD - Internal Medicine,,Doctor
+Henry,Harris,,1969-05-15,Unknown,MD - Internal Medicine,,Doctor
+Noah,Patel,Kai,1978-04-02,Female,MD - Pediatrics,,Doctor
+Ethan,Wilson,Marie,1970-03-14,Female,MD - Emergency Medicine,,Doctor
+Casey,Lee,James,1965-09-04,Male,MD - Internal Medicine,,Doctor
+Mila,Wong,Kai,1981-04-04,Unknown,MD - Internal Medicine,,Doctor
+Riley,Garcia,Kai,1984-08-05,Unknown,MD - Family Medicine,,Doctor
+Maya,King,Kai,1969-05-28,Female,MD - Pediatrics,,Doctor
+Riley,Garcia,,1975-07-24,Unknown,MD - Pediatrics,,Doctor
+Nora,White,Marie,1965-04-02,Female,MD - Emergency Medicine,,Doctor
+Hannah,Singh,Kai,1986-05-17,Female,MD - Emergency Medicine,,Doctor
+Evelyn,Harris,Kai,1979-12-02,Female,MD - Dermatology,,Doctor
+Olivia,Nguyen,Anne,1976-03-25,Unknown,MD - Internal Medicine,,Doctor
+Casey,Singh,Kai,1979-11-16,Male,MD - Family Medicine,,Doctor
+Henry,Scott,James,1984-12-15,Female,MD - Family Medicine,,Doctor
+Priya,Anderson,Kai,1989-12-19,Male,MD - Internal Medicine,,Doctor
+Mila,Singh,Marie,1985-11-02,Male,MD - Pediatrics,,Doctor
+Nora,Miller,Anne,1973-08-14,Male,MD - Dermatology,,Doctor
+Jamie,Scott,Kai,1988-03-15,Unknown,MD - Pediatrics,,Doctor
+Noah,Davis,Anne,1993-10-20,Female,MD - Emergency Medicine,,Doctor
+Leo,Bennett,,1996-11-27,Male,MD - Emergency Medicine,,Doctor
+Zoe,Brown,Kai,1995-07-23,Male,MD - Dermatology,,Doctor
+Nina,Carter,Anne,1986-11-14,Male,MD - Dermatology,,Doctor
+Harper,Miller,Kai,1982-01-11,Unknown,MD - Pediatrics,,Doctor
+Maya,Davis,Anne,1980-03-26,Female,MD - Emergency Medicine,,Doctor
+Isabel,Davis,,1994-12-14,Female,MD - Dermatology,,Doctor
+Isabel,Patel,Anne,1969-02-20,Male,MD - Emergency Medicine,,Doctor
+Jacob,Young,Marie,1967-02-09,Male,MD - Family Medicine,,Doctor
+Isabel,Brown,Marie,1983-03-18,Female,MD - Family Medicine,,Doctor
+Evelyn,Harris,Marie,1981-03-27,Female,MD - Pediatrics,,Doctor
+Jamie,King,James,1982-03-09,Unknown,MD - Dermatology,,Doctor
+Sam,Garcia,Anne,1965-11-24,Female,MD - Pediatrics,,Doctor
+Elijah,Davis,,1966-09-25,Unknown,MD - Dermatology,,Doctor
+Zoe,Garcia,,1986-05-26,Male,MD - Family Medicine,,Doctor
+Sophia,Davis,Anne,1986-11-02,Female,MD - Emergency Medicine,,Doctor
+Alex,Carter,,1976-09-16,Male,MD - Dermatology,,Doctor
+Morgan,Young,,1981-06-03,Male,MD - Internal Medicine,,Doctor
+Olivia,Smith,Anne,1968-12-12,Unknown,MD - Pediatrics,,Doctor
+Leo,Ahmed,James,1998-04-21,Male,MD - Dermatology,,Doctor
+Nora,Carter,,1996-06-28,Unknown,MD - Dermatology,,Doctor
+Elijah,Davis,Anne,1983-08-05,Male,MD - Family Medicine,,Doctor
+Lucas,Davis,Anne,1997-05-22,Unknown,Registered Nurse (RN),,Nurse
+Aria,King,,1985-10-13,Female,Registered Nurse (RN),,Nurse
+Sam,Ahmed,,1965-04-08,Male,Registered Nurse (RN),,Nurse
+Ethan,Kaur,,1974-02-16,Female,Registered Nurse (RN),,Nurse
+Noah,Davis,Marie,1968-10-04,Male,Registered Nurse (RN),,Nurse
+Liam,Nguyen,Kai,1990-04-15,Unknown,Registered Nurse (RN),,Nurse
+Jamie,Johnson,James,1965-12-23,Female,Registered Nurse (RN),,Nurse
+Taylor,Carter,James,1991-08-06,Female,Registered Nurse (RN),,Nurse
+Jacob,Scott,Kai,1986-02-21,Male,Registered Nurse (RN),,Nurse
+Owen,White,James,1965-02-18,Female,Registered Nurse (RN),,Nurse
+Leo,Wilson,James,1981-03-14,Unknown,Registered Nurse (RN),,Nurse
+Jacob,Clark,,1983-12-09,Unknown,Registered Nurse (RN),,Nurse
+Hannah,Anderson,Marie,1980-11-18,Male,Registered Nurse (RN),,Nurse
+Sophia,Anderson,Anne,1983-07-22,Unknown,Registered Nurse (RN),,Nurse
+Sophia,Harris,Marie,1983-05-27,Unknown,Registered Nurse (RN),,Nurse
+Isabel,Harris,James,1985-11-25,Male,Registered Nurse (RN),,Nurse
+Olivia,Anderson,Marie,1994-01-16,Unknown,Registered Nurse (RN),,Nurse
+Taylor,Young,James,1968-06-02,Male,Registered Nurse (RN),,Nurse
+Charlotte,Smith,James,1968-09-22,Female,Registered Nurse (RN),,Nurse
+Amina,Carter,Marie,1989-07-01,Male,Registered Nurse (RN),,Nurse
+Jacob,Martin,Kai,1977-02-16,Male,Registered Nurse (RN),,Nurse
+Charlotte,Nguyen,Marie,1979-10-16,Male,Registered Nurse (RN),,Nurse
+Hannah,Davis,,1967-05-14,Female,Registered Nurse (RN),,Nurse
+Alex,Kaur,,1997-04-22,Unknown,Registered Nurse (RN),,Nurse
+Maya,Miller,Kai,1993-08-08,Male,Registered Nurse (RN),,Nurse
+Taylor,Davis,Anne,1998-09-03,Female,Registered Nurse (RN),,Nurse
+Zoe,Wong,Marie,1988-10-23,Female,Registered Nurse (RN),,Nurse
+Leo,Hall,James,1968-05-03,Female,Registered Nurse (RN),,Nurse
+Leo,King,Marie,1997-03-27,Female,Registered Nurse (RN),,Nurse
+Ethan,Patel,Kai,1972-05-16,Unknown,Registered Nurse (RN),,Nurse
+Drew,Moore,Kai,1980-04-03,Male,Registered Nurse (RN),,Nurse
+Daniel,Robinson,Marie,1986-11-08,Unknown,Registered Nurse (RN),,Nurse
+Isabel,White,Marie,1969-05-12,Unknown,Registered Nurse (RN),,Nurse
+Isla,White,James,1978-08-11,Male,Registered Nurse (RN),,Nurse
+Noah,Wong,James,1992-06-27,Unknown,Registered Nurse (RN),,Nurse
+Drew,Ahmed,Kai,1965-03-16,Male,Office Administration,,Receptionist
+Henry,Thompson,Anne,1978-10-12,Unknown,Office Administration,,Receptionist
+Jacob,Wilson,Kai,1988-07-05,Female,Office Administration,,Receptionist
+Sophia,Thompson,Anne,1982-10-24,Unknown,Office Administration,,Receptionist
+Ella,Robinson,,1987-08-26,Male,Office Administration,,Receptionist
+Ella,Ahmed,Marie,1974-04-22,Unknown,Office Administration,,Receptionist
+Charlotte,Kaur,,1976-09-25,Male,Office Administration,,Receptionist
+Morgan,Carter,James,1976-08-21,Female,Office Administration,,Receptionist
+Chloe,Garcia,Marie,1988-10-26,Female,Office Administration,,Receptionist
+Harper,Moore,,1974-07-11,Female,Office Administration,,Receptionist
