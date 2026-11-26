@@ -1,0 +1,41 @@
+#Trigger Function#
+CREATE OR REPLACE FUNCTION public.check_double_booking()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF NEW.appointment_status NOT IN (
+        'Scheduled', 'Checked In'
+    ) THEN
+        RETURN NEW;
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM appointments a
+        WHERE a.staff_id = NEW.staff_id
+          AND a.appointment_id IS DISTINCT FROM NEW.appointment_id
+          AND a.appointment_status IN (
+              'Scheduled', 'Checked In'
+          )
+          AND a.date_time_of_appointment <
+              NEW.date_time_of_appointment +
+              NEW.duration_minutes * INTERVAL '1 minute'
+          AND NEW.date_time_of_appointment <
+              a.date_time_of_appointment +
+              a.duration_minutes * INTERVAL '1 minute'
+    ) THEN
+        RAISE EXCEPTION
+            'Staff member already has an appointment during this time.';
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+#Trigger#
+CREATE TRIGGER prevent_double_booking
+BEFORE INSERT OR UPDATE
+ON public.appointments
+FOR EACH ROW
+EXECUTE FUNCTION public.check_double_booking();
