@@ -18,6 +18,7 @@
                 <li><a href="book.html">Book Appointment</a></li>
                 <li><a href="my-info.html">My Info</a></li>
                 <li><a href="staff-tools.html">Staff Tools</a></li>
+                <li><a href="insights.html">Insights</a></li>
                 <li><a href="login.html">Log In</a></li>
             </ul>
         </nav>
@@ -55,15 +56,15 @@
   const loggedIn = document.getElementById('logged-in');
   const message = document.getElementById('form-message');
 
-  // Show the form, or who is logged in
+  // show form or logged in message
   function render() {
     const user = getUser();
     form.hidden = !!user;
     loggedIn.hidden = !user;
     if (user) {
       document.getElementById('welcome').textContent = user.role === 'staff'
-        ? `Logged in as staff member ${user.id}.`
-        : `Logged in as patient ${user.id}.`;
+        ? `Logged in as ${user.name} (staff, ${user.id}).`
+        : `Logged in as ${user.name} (patient #${user.id}).`;
     }
   }
   render();
@@ -80,8 +81,8 @@
     } else {
       message.textContent = '';
       form.reset();
-      render();
-      // later: location.href = 'my-info.html';
+      // send to the right page
+      location.href = getUser().role === 'staff' ? 'staff-tools.html' : 'my-info.html';
     }
   });
 

@@ -18,6 +18,7 @@
                 <li><a href="book.html">Book Appointment</a></li>
                 <li><a href="my-info.html">My Info</a></li>
                 <li><a href="staff-tools.html">Staff Tools</a></li>
+                <li><a href="insights.html">Insights</a></li>
                 <li><a href="login.html">Log In</a></li>
             </ul>
         </nav>
@@ -25,28 +26,9 @@
 
     <main>
         <h1>Book an Appointment</h1>
-        <p>Enter the details you registered with, then pick a doctor and time.
-            Not registered yet? <a href="new-patient.html">Register here</a>.</p>
+        <p>Pick a doctor and time. Not registered yet? <a href="new-patient.html">Register here</a>.</p>
 
         <form id="book-form" class="compact-form">
-            <fieldset>
-                <legend>Your Details</legend>
-                <div class="row">
-                    <div class="field">
-                        <label for="first_name">First Name</label>
-                        <input type="text" id="first_name" name="first_name" autocomplete="given-name" required>
-                    </div>
-                    <div class="field">
-                        <label for="last_name">Last Name</label>
-                        <input type="text" id="last_name" name="last_name" autocomplete="family-name" required>
-                    </div>
-                    <div class="field">
-                        <label for="date_of_birth">Date of Birth</label>
-                        <input type="date" id="date_of_birth" name="date_of_birth" autocomplete="bday" required>
-                    </div>
-                </div>
-            </fieldset>
-
             <fieldset>
                 <legend>Appointment</legend>
                 <div class="field">
@@ -86,7 +68,11 @@
     </main>
 
 <script type="module">
-  import { getDoctors, addAppointment } from '../db/db.js';
+  import { getDoctors, addAppointment, getUser } from '../db/db.js';
+
+  // patients only
+  const user = getUser();
+  if (!user || user.role !== 'patient') location.href = 'login.html';
 
   const form = document.getElementById('book-form');
   const message = document.getElementById('form-message');
@@ -100,7 +86,7 @@
 
   // Fill the Doctor dropdown from the staff table
   async function loadDoctors() {
-    const { data, error } = await getDoctors();
+    const { data, error } = await getDoctors(user);
 
     if (error || !data.length) {
       doctorSelect.innerHTML = '<option value="">No doctors available</option>';
@@ -117,30 +103,23 @@
       doctorSelect.appendChild(option);
     }
   }
-  loadDoctors();
+  if (user && user.role === 'patient') loadDoctors();
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const formData = new FormData(form);
-    const patientInfo = {
-      first_name: formData.get('first_name'),
-      last_name: formData.get('last_name'),
-      date_of_birth: formData.get('date_of_birth')
-    };
-
     const appointment = {
       staff_id: Number(formData.get('staff_id')),
       date_time_of_appointment: `${formData.get('appt_date')}T${formData.get('appt_time')}:00`,
       duration_minutes: Number(formData.get('duration_minutes')),
-      appointment_status: 'Scheduled',
       other_details: formData.get('other_details') || null
     };
 
     button.disabled = true;
     message.textContent = 'Booking...';
 
-    const { error } = await addAppointment(patientInfo, appointment);
+    const { error } = await addAppointment(user, appointment);
 
     if (error) {
       message.textContent = 'Something went wrong: ' + error.message;
