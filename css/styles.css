@@ -849,3 +849,22 @@ body.wide {
 body.wide table {
   font-size: 0.9rem;
 }
+
+/* small buttons / dropdowns inside table rows (delete, status) */
+button.small,
+select.small {
+  font-size: 0.85rem;
+  padding: 0.2em 0.6em;
+  margin: 0;
+}
+select.small {
+  padding-inline-end: 25px;
+}
+td .actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+details form {
+  margin-top: 0.75rem;
+}

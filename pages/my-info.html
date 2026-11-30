@@ -26,28 +26,53 @@
 
     <main>
         <h1>My Info</h1>
-        <div id="content"></div>
+        <div id="contact"></div>
+        <div id="meds"></div>
+        <div id="appts"></div>
     </main>
 
 <script type="module">
   import { supabase, getUser } from '../db/db.js';
   import { showSection } from '../js/table.js';
+  import { contactForm, deleteAppointmentButton } from '../js/forms.js';
 
   const user = getUser();
-  const content = document.getElementById('content');
+  const contact = document.getElementById('contact');
+  const meds = document.getElementById('meds');
+  const appts = document.getElementById('appts');
 
   // patients only
   if (!user || user.role !== 'patient') {
     location.href = 'login.html';
   } else {
-    const login = { p_id: user.id, p_password: user.password };
+    loadContact();
+    loadAppointments();
+    showSection(meds, 'Medication History',
+      await supabase.rpc('my_medication_history', login()));
+  }
 
-    showSection(content, 'Contact Info',
-      await supabase.rpc('my_contact_info', login));
-    showSection(content, 'Medication History',
-      await supabase.rpc('my_medication_history', login));
-    showSection(content, 'Upcoming Appointments',
-      await supabase.rpc('my_upcoming_appointments', login));
+  function login() {
+    return { p_id: user.id, p_password: user.password };
+  }
+
+  async function loadContact() {
+    const result = await supabase.rpc('my_contact_info', login());
+    contact.replaceChildren();
+    showSection(contact, 'Contact Info', result);
+    if (result.data?.length) {
+      contact.appendChild(contactForm(result.data[0],
+        (c) => supabase.rpc('my_update_contact', { ...login(), c }),
+        loadContact));
+    }
+  }
+
+  async function loadAppointments() {
+    const result = await supabase.rpc('my_upcoming_appointments', login());
+    appts.replaceChildren();
+    showSection(appts, 'Upcoming Appointments', result, (row) =>
+      deleteAppointmentButton(row,
+        (id) => supabase.rpc('my_delete_appointment', { ...login(), p_appointment_id: id }),
+        loadAppointments));
   }
 </script>
 </body>

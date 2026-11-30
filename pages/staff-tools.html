@@ -48,6 +48,7 @@
 <script type="module">
   import { supabase, getUser } from '../db/db.js';
   import { showSection } from '../js/table.js';
+  import { contactForm, deleteAppointmentButton, statusSelect } from '../js/forms.js';
 
   const user = getUser();
   const select = document.getElementById('patient');
@@ -65,17 +66,49 @@
       await supabase.rpc('staff_medication_catalogue', login));
 
     // show info for the picked patient
-    select.addEventListener('change', async () => {
-      patientResults.replaceChildren();
-      if (!select.value) return;
-      const args = { ...login, p_patient_id: Number(select.value) };
+    select.addEventListener('change', () => showPatient(login));
+  }
 
-      showSection(patientResults, 'Contact Info',
-        await supabase.rpc('staff_contact_info', args));
-      showSection(patientResults, 'Medication History',
-        await supabase.rpc('staff_medication_history', args));
-      showSection(patientResults, 'Upcoming Appointments',
-        await supabase.rpc('staff_upcoming_appointments', args));
+  async function showPatient(login) {
+    if (!select.value) {
+      patientResults.replaceChildren();
+      return;
+    }
+    const patientId = Number(select.value);
+    const args = { ...login, p_patient_id: patientId };
+
+    const [contact, meds, appts] = await Promise.all([
+      supabase.rpc('staff_contact_info', args),
+      supabase.rpc('staff_medication_history', args),
+      supabase.rpc('staff_upcoming_appointments', args)
+    ]);
+    if (Number(select.value) !== patientId) return; // picked someone else meanwhile
+
+    patientResults.replaceChildren();
+    const reload = () => showPatient(login);
+
+    showSection(patientResults, 'Contact Info', contact);
+    if (contact.data?.length) {
+      patientResults.appendChild(contactForm(contact.data[0],
+        (c) => supabase.rpc('staff_update_contact', { ...args, c }),
+        async () => { await loadPatients(login); select.value = patientId; reload(); }));
+    }
+
+    showSection(patientResults, 'Medication History', meds);
+
+    // status dropdown + delete button on each appointment
+    showSection(patientResults, 'Upcoming Appointments', appts, (row) => {
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      actions.append(
+        statusSelect(row,
+          (id, status) => supabase.rpc('staff_update_appointment_status',
+            { ...login, p_appointment_id: id, p_status: status }),
+          reload),
+        deleteAppointmentButton(row,
+          (id) => supabase.rpc('staff_delete_appointment', { ...login, p_appointment_id: id }),
+          reload));
+      return actions;
     });
   }
 

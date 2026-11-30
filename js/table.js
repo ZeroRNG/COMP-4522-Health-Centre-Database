@@ -1,5 +1,6 @@
 // makes a heading + table from an rpc result, used on my info and staff tools
-export function showSection(container, title, { data, error }) {
+// rowAction (optional): row => element, shown in an extra last column (buttons etc.)
+export function showSection(container, title, { data, error }, rowAction) {
   const heading = document.createElement('h3');
   heading.textContent = title;
   container.appendChild(heading);
@@ -18,10 +19,13 @@ export function showSection(container, title, { data, error }) {
     th.textContent = col.replaceAll('_', ' ');
     header.appendChild(th);
   }
+  if (rowAction) header.appendChild(document.createElement('th')).textContent = 'actions';
+
   const body = table.createTBody();
   for (const row of data) {
     const tr = body.insertRow();
     for (const value of Object.values(row)) tr.insertCell().textContent = value ?? '';
+    if (rowAction) tr.insertCell().appendChild(rowAction(row));
   }
 
   // figure lets wide tables scroll
