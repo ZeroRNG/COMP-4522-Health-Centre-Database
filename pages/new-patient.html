@@ -97,12 +97,26 @@
                 <textarea id="other_details" name="other_details" rows="3"></textarea>
             </div>
 
+            <fieldset>
+                <legend>Set a Password</legend>
+                <div class="row">
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" autocomplete="new-password" required>
+                    </div>
+                    <div class="field">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
+                    </div>
+                </div>
+            </fieldset>
+
             <button type="submit">Submit Form</button>
         </form>
         <p id="form-message"></p>
      </main>
 <script type="module">
-  import { addPatient } from '../db/db.js';
+  import { addPatient, logIn } from '../db/db.js';
 
   const form = document.getElementById('registration-form');
   const message = document.getElementById('form-message');
@@ -130,16 +144,24 @@
       postal_code: formData.get('postal_code')
     };
 
+    const password = formData.get('password');
+    if (password !== formData.get('confirm_password')) {
+      message.textContent = 'Passwords do not match.';
+      return;
+    }
+
     button.disabled = true;
     message.textContent = 'Submitting...';
 
-    console.log('sending:', patient, address);
-    const { error } = await addPatient(patient, address);
+    const { data: patientId, error } = await addPatient(patient, address, password);
 
     if (error) {
       message.textContent = 'Something went wrong: ' + error.message;
     } else {
-      message.textContent = 'Thanks! You are now registered.';
+      // log them in straight away
+      await logIn(String(patientId), password);
+      message.innerHTML = `Thanks! You are registered and logged in. Your patient ID is <strong>${patientId}</strong>, ` +
+        `use it with your password to log in next time. <a href="my-info.html">Go to My Info</a>`;
       form.reset();
     }
 

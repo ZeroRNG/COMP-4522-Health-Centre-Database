@@ -4,22 +4,9 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // automation for new-patients
-export async function addPatient(patient, address) {
-  // 1. Insert the address and get its generated id back
-  const { data: newAddress, error: addressError } = await supabase
-    .from('address')
-    .insert([address])
-    .select('address_id')
-    .single();
-
-  if (addressError) return { data: null, error: addressError };
-
-  // 2. Insert the patient, linked to that address
-  const { data, error } = await supabase
-    .from('patients')
-    .insert([{ ...patient, address_id: newAddress.address_id }]);
-
-  return { data, error };
+// one db call adds the address + patient, returns the new patient id
+export async function addPatient(patient, address, password) {
+  return await supabase.rpc('register_patient', { p: patient, a: address, p_password: password });
 }
 
 // automation for book
