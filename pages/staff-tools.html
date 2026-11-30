@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Staff Tools | PEMV Health</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body class="wide">
+    <!-- SITE HEADER -->
+    <header>
+        <a href="../index.html">PEMV Health</a>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="new-patient.html">New Patients</a></li>
+                <li><a href="book.html">Book Appointment</a></li>
+                <li><a href="my-info.html">My Info</a></li>
+                <li><a href="staff-tools.html">Staff Tools</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="login.html">Log In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Staff Tools</h1>
+
+        <h2>Patient Lookup</h2>
+        <form class="compact-form">
+            <div class="field">
+                <label for="patient">Patient</label>
+                <select id="patient">
+                    <option value="">Loading patients...</option>
+                </select>
+            </div>
+        </form>
+        <div id="patient-results"></div>
+
+        <h2>All Medication Records</h2>
+        <div id="records"></div>
+
+        <h2>Medication Catalogue</h2>
+        <div id="catalogue"></div>
+    </main>
+
+<script type="module">
+  import { supabase, getUser } from '../db/db.js';
+  import { showSection } from '../js/table.js';
+
+  const user = getUser();
+  const select = document.getElementById('patient');
+  const patientResults = document.getElementById('patient-results');
+
+  // staff only
+  if (!user || user.role !== 'staff') {
+    location.href = 'login.html';
+  } else {
+    const login = { p_code: user.id, p_password: user.password };
+    loadPatients(login);
+    showSection(document.getElementById('records'), 'Administered to patients',
+      await supabase.rpc('staff_all_medication_records', login));
+    showSection(document.getElementById('catalogue'), 'Medications',
+      await supabase.rpc('staff_medication_catalogue', login));
+
+    // show info for the picked patient
+    select.addEventListener('change', async () => {
+      patientResults.replaceChildren();
+      if (!select.value) return;
+      const args = { ...login, p_patient_id: Number(select.value) };
+
+      showSection(patientResults, 'Contact Info',
+        await supabase.rpc('staff_contact_info', args));
+      showSection(patientResults, 'Medication History',
+        await supabase.rpc('staff_medication_history', args));
+      showSection(patientResults, 'Upcoming Appointments',
+        await supabase.rpc('staff_upcoming_appointments', args));
+    });
+  }
+
+  async function loadPatients(login) {
+    const { data, error } = await supabase.rpc('staff_list_patients', login);
+    if (error) {
+      select.innerHTML = '<option value="">Could not load patients</option>';
+      return;
+    }
+    select.innerHTML = '<option value="">Choose a patient</option>';
+    for (const p of data) {
+      const option = document.createElement('option');
+      option.value = p.patient_id;
+      option.textContent = `${p.last_name}, ${p.first_name} (#${p.patient_id})`;
+      select.appendChild(option);
+    }
+  }
+</script>
+</body>
+</html>

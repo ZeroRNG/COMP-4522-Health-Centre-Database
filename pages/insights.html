@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Insights | PEMV Health</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body class="wide">
+    <!-- SITE HEADER -->
+    <header>
+        <a href="../index.html">PEMV Health</a>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="new-patient.html">New Patients</a></li>
+                <li><a href="book.html">Book Appointment</a></li>
+                <li><a href="my-info.html">My Info</a></li>
+                <li><a href="staff-tools.html">Staff Tools</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="login.html">Log In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Insights</h1>
+        <div id="content"></div>
+    </main>
+
+<script type="module">
+  import { supabase, getUser } from '../db/db.js';
+  import { showSection } from '../js/table.js';
+
+  const user = getUser();
+  const content = document.getElementById('content');
+
+  // staff only
+  if (!user || user.role !== 'staff') {
+    location.href = 'login.html';
+  } else {
+    const login = { p_code: user.id, p_password: user.password };
+
+    showSection(content, 'Staff Appointment Performance',
+      await supabase.rpc('staff_report_performance', login));
+    showSection(content, 'Top Medications per Staff Member',
+      await supabase.rpc('staff_report_top_medications', login));
+    showSection(content, 'Appointments by Day of the Week',
+      await supabase.rpc('staff_report_busiest_days', login));
+  }
+</script>
+</body>
+</html>
