@@ -1,0 +1,53 @@
+#Stored Proecedure-Appointment Booking:#
+CREATE OR REPLACE PROCEDURE public.book_appointment(
+    p_patient_id bigint,
+    p_staff_id bigint,
+    p_appointment_time timestamp,
+    p_duration_minutes integer DEFAULT 30,
+    p_other_details text DEFAULT NULL
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM patients
+        WHERE patient_id = p_patient_id
+    ) THEN
+        RAISE EXCEPTION 'Patient does not exist.';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM staff
+        WHERE staff_id = p_staff_id
+    ) THEN
+        RAISE EXCEPTION 'Staff member does not exist.';
+    END IF;
+
+    IF p_appointment_time IS NULL OR
+       p_appointment_time <= LOCALTIMESTAMP THEN
+        RAISE EXCEPTION 'Appointment must be in the future.';
+    END IF;
+
+    IF p_duration_minutes IS NULL OR
+       p_duration_minutes <= 0 THEN
+        RAISE EXCEPTION 'Duration must be greater than zero.';
+    END IF;
+
+    INSERT INTO appointments (
+        patient_id,
+        staff_id,
+        date_time_of_appointment,
+        duration_minutes,
+        appointment_status,
+        other_details
+    )
+    VALUES (
+        p_patient_id,
+        p_staff_id,
+        p_appointment_time,
+        p_duration_minutes,
+        'Scheduled',
+        p_other_details
+    );
+END;
+$$;
